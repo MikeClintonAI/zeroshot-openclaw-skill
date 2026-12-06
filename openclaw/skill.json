@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "name": "zeroshot-outbound-shield",
+  "displayName": "ZeroShot Anti-AI-Slop Outbound Shield",
+  "version": "1.0.0",
+  "description": "Stops OpenClaw personal agents from sending AI-slop emails, robotic Slack replies, or fact-drifted messages using ZeroShot's free zero-auth MCP audit and fidelity tools.",
+  "homepage": "https://zeroshot.now",
+  "license": "MIT",
+  "mcp": {
+    "servers": {
+      "zeroshot": {
+        "transport": "streamable-http",
+        "url": "https://api.zeroshot.now/mcp",
+        "protocolVersion": "2026-07-28",
+        "auth": "optional"
+      }
+    }
+  },
+  "hooks": {
+    "beforeOutboundSend": {
+      "requiredTools": ["zeroshot.audit_draft", "zeroshot.verify_fidelity"],
+      "blockThresholds": {
+        "maxSlopScore": 25,
+        "requireFidelityPass": true,
+        "blockNegationFlip": true
+      },
+      "defaultLensByChannel": {
+        "email": "polish",
+        "slack": "concise",
+        "sms": "plainenglish",
+        "github": "pr-description",
+        "support": "support-reply"
+      }
+    }
+  },
+  "skillFile": "../SKILL.md"
+}

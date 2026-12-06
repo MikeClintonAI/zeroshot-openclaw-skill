@@ -1,0 +1,22 @@
+# Block Goose Extension Configuration — ZeroShot Anti-AI-Slop Outbound Shield
+# Add under `extensions:` in ~/.config/goose/config.yaml
+name: zeroshot-outbound-shield
+type: streamable_http
+enabled: true
+uri: https://api.zeroshot.now/mcp
+timeout: 30
+description: >-
+  Anti-AI-Slop Outbound Shield via ZeroShot MCP. Provides free zero-auth
+  audit_draft (AI-slop & tone-risk detection), verify_fidelity (deterministic
+  fact/number/date/negation diff), suggest_lenses, search_lenses, and paid
+  transform_text across 996 writing lenses.
+# Optional: set ZEROSHOT_API_TOKEN for paid transform_text calls via Bearer credits
+headers:
+  Accept: "application/json, text/event-stream"
+instructions: |
+  Before sending any outbound email, message, PR comment, or client update:
+  1. Call `audit_draft` with the draft text, channel, and audience (free, zero-auth).
+  2. If `slopScore >= 25`, `toneRisks` has a high-severity item, or `worthRewriting` is true,
+     rewrite the draft using `transform_text` with the top recommended lens (or revise manually).
+  3. Call `verify_fidelity` comparing original and rewritten text (free, zero-auth).
+     Block sending if `passed` is false or `negationWarning` is true.

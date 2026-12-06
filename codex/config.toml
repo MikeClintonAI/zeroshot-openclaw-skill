@@ -1,0 +1,5 @@
+# Codex Cloud / CLI MCP Configuration — ZeroShot Outbound Shield
+# Add to ~/.codex/config.toml
+
+[mcp_servers.zeroshot]
+url = "https://api.zeroshot.now/mcp"
